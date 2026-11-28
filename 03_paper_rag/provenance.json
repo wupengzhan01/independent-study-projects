@@ -1,0 +1,198 @@
+{
+  "sources": [
+    {
+      "original_filename": "rag_pdf_demo.py",
+      "snapshot_id": "O77c.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:08:44.768000+08:00",
+      "original_sha256": "d5059d3233ac86e82e6fadb7894f8f206c337dda0e7fd2248fb079fde8f842b5"
+    },
+    {
+      "original_filename": "rag_pdf_demo.py",
+      "snapshot_id": "eDeI.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:15:49.189000+08:00",
+      "original_sha256": "e28a27daf56ac6d49cfa593d863f45ae14752c23fdb6af9dbed22e0e80dbd18f"
+    },
+    {
+      "original_filename": "rag_pdf_demo.py",
+      "snapshot_id": "eVHl.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:19:01.715000+08:00",
+      "original_sha256": "9592b585ae0707d57f5044077c6d80107ed6308200a4cad2eb769faa7736ac6f"
+    },
+    {
+      "original_filename": "rag_pdf_demo.py",
+      "snapshot_id": "mUQu.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:23:33.332000+08:00",
+      "original_sha256": "495d9d08ac5d489dddca3d08c4c56306322cc45e9ccbd9c0d2c8244a95dbb4f8"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "RseW.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:48:02.537000+08:00",
+      "original_sha256": "42dc86b1d331fb3f69d125072f685efd7242e67c4fc479cff9f928b897aacc76"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "rgAE.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:58:35.821000+08:00",
+      "original_sha256": "65003f545d6e47da3a591e2f8f69e1c94b95b6df66b26ee7d0202985a0495407"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "Ygtk.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:59:19.673000+08:00",
+      "original_sha256": "45835663b4a6c4506abc51fd9c0f095421918b2ba1d55c9e70b7e96609cca374"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "JgFI.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T10:59:34.119000+08:00",
+      "original_sha256": "73c3698bc1b7c9b1ebe120d9c36d23cb79e3d5582a5d91f7e7cae0ba15f59346"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "OnE6.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:00:00.291000+08:00",
+      "original_sha256": "cb2e8f0d276a01b25e7602f927802bc7b0493030d8fe9e13887e2f77fa477040"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "qYlo.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:05:22.842000+08:00",
+      "original_sha256": "ac2987ff312458cd76f0ac1766abf92980866fdf09be2f2bd888bb4c6b05ac9d"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "SEZF.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:07:35.618000+08:00",
+      "original_sha256": "d96bb47cc95a87247a27854a696522834ae87e0f4369d813656d90248aaf1b97"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "BH9O.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:08:19.049000+08:00",
+      "original_sha256": "caac8a7ff9199084fb27116b0e75b1b284e0fede1c0ac2a821b1fc55479f2bad"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "IJLA.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:15:31.121000+08:00",
+      "original_sha256": "f8adfa686e95d53e8e1c0e0411da3871e574d3ded3d8f1d6b9ff6ac3bf136592"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "mNcC.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:16:34.609000+08:00",
+      "original_sha256": "6584670a0a286a59c6e479f6c528bb415328f6603b29ab53d4b956982d4aa26b"
+    },
+    {
+      "original_filename": "BatchPDF_RAG_Demo.py",
+      "snapshot_id": "tWj0.py",
+      "editor_timestamp_utc_plus_08": "2025-09-06T11:17:53.226000+08:00",
+      "original_sha256": "b4f5f3e17f9864b83c0ad257893b9f069e95427f004d7dac1ebfef727c18ee93"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "experiments/01_single_per_chunk_retrieval.py",
+      "sha256": "fa78cbd1756ad45b40abbaaa6e952b39af24b16a89a3bb4784988ca15de6ca23",
+      "snapshot_ids": [
+        "O77c.py"
+      ]
+    },
+    {
+      "file": "experiments/02_batched_embedding_requests.py",
+      "sha256": "49de0a6f02061b97168087a5ddfacc44af46ea5be1fbac53fd78a096c67c1419",
+      "snapshot_ids": [
+        "eDeI.py"
+      ],
+      "original_line_ranges": [
+        {
+          "snapshot_id": "eDeI.py",
+          "start": 74,
+          "end": 98
+        }
+      ]
+    },
+    {
+      "file": "experiments/03_single_cached_rag.py",
+      "sha256": "35d5ab323484dda72bb15564f602287b4247bfbd6231d0a10b782cc69b170968",
+      "snapshot_ids": [
+        "eVHl.py"
+      ]
+    },
+    {
+      "file": "experiments/04_rag_direct_comparison.py.txt",
+      "sha256": "43933925bf1dfb75b10e3548a1b599becbe0ae0bad82612d3f363a858ceda196",
+      "snapshot_ids": [
+        "mUQu.py"
+      ],
+      "original_line_ranges": [
+        {
+          "snapshot_id": "mUQu.py",
+          "start": 229,
+          "end": 249
+        }
+      ]
+    },
+    {
+      "file": "experiments/05_batch_character_global_search.py",
+      "sha256": "bd5efbf3756a0afb8c7f2f148f548daf6c5538b3323d7bfb9d1d17bf592262eb",
+      "snapshot_ids": [
+        "RseW.py"
+      ]
+    },
+    {
+      "file": "experiments/06_optional_context_prompt.py",
+      "sha256": "78436942ffc0110feaae4d91a54d0c52c04da8fdcbc829c88e3e536fd6978a54",
+      "snapshot_ids": [
+        "SEZF.py"
+      ],
+      "original_line_ranges": [
+        {
+          "snapshot_id": "SEZF.py",
+          "start": 157,
+          "end": 187
+        }
+      ]
+    },
+    {
+      "file": "experiments/07_token_window_splitter.py",
+      "sha256": "b7ac56d208768a459d2a6b511af5377628db57a61d31d8819b67eb6d2d441023",
+      "snapshot_ids": [
+        "IJLA.py"
+      ],
+      "original_line_ranges": [
+        {
+          "snapshot_id": "IJLA.py",
+          "start": 74,
+          "end": 92
+        }
+      ]
+    },
+    {
+      "file": "experiments/08_recorded_edits.diff",
+      "sha256": "a3154ef13eca717f42ea80d91fc4b40c7ae500a36f78f7b97a4632e4cec9ffdd",
+      "snapshot_ids": [
+        "O77c.py",
+        "eDeI.py",
+        "eVHl.py",
+        "mUQu.py",
+        "RseW.py",
+        "rgAE.py",
+        "Ygtk.py",
+        "JgFI.py",
+        "OnE6.py",
+        "qYlo.py",
+        "SEZF.py",
+        "BH9O.py",
+        "IJLA.py",
+        "mNcC.py",
+        "tWj0.py"
+      ]
+    },
+    {
+      "file": "experiments/_historical_runtime.py",
+      "sha256": "e6a22062cfcfe03e5aa6d384a3c6fa774892ed617c16924b9b1f1270ab1de40e"
+    }
+  ]
+}

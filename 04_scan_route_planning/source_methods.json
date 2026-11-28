@@ -1,0 +1,112 @@
+{
+  "source_file": "mymap.py",
+  "source_modified": "2026-01-26",
+  "source_sha256": "d6e5ee6c81cf009a0a60e9a5dc3773cd7e61c4fd87900ed566d76247251d84bb",
+  "methods": [
+    {
+      "method": "normalize_angle",
+      "original_lines": [
+        580,
+        583
+      ]
+    },
+    {
+      "method": "angle_diff_circular",
+      "original_lines": [
+        585,
+        591
+      ]
+    },
+    {
+      "method": "smooth_path_by_direction",
+      "original_lines": [
+        593,
+        622
+      ]
+    },
+    {
+      "method": "remove_close_following_points",
+      "original_lines": [
+        1952,
+        1965
+      ]
+    },
+    {
+      "method": "compute_visited_grid",
+      "original_lines": [
+        2267,
+        2306
+      ]
+    },
+    {
+      "method": "mark_line_visited",
+      "original_lines": [
+        2308,
+        2318
+      ]
+    },
+    {
+      "method": "plan_global_route",
+      "original_lines": [
+        2319,
+        2420
+      ]
+    },
+    {
+      "method": "reorder_route_nearest",
+      "original_lines": [
+        2422,
+        2440
+      ]
+    },
+    {
+      "method": "plan_global_route_v2",
+      "original_lines": [
+        2442,
+        2540
+      ]
+    },
+    {
+      "method": "grid_sample_points",
+      "original_lines": [
+        2698,
+        2745
+      ]
+    },
+    {
+      "method": "mark_navmatrix_from_samples",
+      "original_lines": [
+        2747,
+        2765
+      ]
+    },
+    {
+      "method": "plan_global_route_v4",
+      "original_lines": [
+        2778,
+        2897
+      ]
+    },
+    {
+      "method": "snake_route",
+      "original_lines": [
+        2899,
+        2944
+      ]
+    },
+    {
+      "method": "refine_shortest_route",
+      "original_lines": [
+        3006,
+        3038
+      ]
+    },
+    {
+      "method": "refine_spiral_routev1",
+      "original_lines": [
+        3039,
+        3093
+      ]
+    }
+  ]
+}

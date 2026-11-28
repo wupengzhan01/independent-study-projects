@@ -1,0 +1,82 @@
+# Compare one generated trajectory per recording, starting at index 232.
+
+from trajpredfun import *
+
+
+# 准备数据
+# X = []
+# y = []
+timeinv_values = [feature['timeinv'] for feature in all_features]
+speeds_values = [feature['speeds'] for feature in all_features]
+relative_len1 = [feature['relative_len'] for feature in all_features]
+# Find maximum values
+max_timeinv = max(timeinv_values)
+max_speeds = max(speeds_values)
+relative_len1max=max(relative_len1)
+
+resdisx=getfeature('relative_dis')
+
+resdisx2=getfeature('disfromend')
+
+resdisx = list(zip(resdisx, resdisx2))
+
+angy1=getfeature('relative_ang')
+angy2=getfeature('dis1')
+times12=getfeature('timeinv')
+
+indices_of_ones = [index for index, element in enumerate(resdisx) if element[0] == 1]
+temp1=[]
+temp2=[]
+for temp in indices_of_ones:
+    temp1.append(resdisx[temp][0])
+    temp2.append(angy2[temp][0])
+
+
+# modely1=mytrain(resdisx,angy1)
+# modely2=mytrain(resdisx,angy2)
+# modely1.save('modely1v1.keras')  # 保存为HDF5文件
+# modely2.save('modely2v1.keras')
+
+# modeltime=mytrain(resdisx,times12)
+# modeltime.save('modeltimev1.keras')  # 保存为HDF5文件
+
+# modely1 = tf.keras.models.load_model('modely1.keras')
+# modely2 = tf.keras.models.load_model('modely2.keras')
+
+modely1 = tf.keras.models.load_model('modely1v1.keras',custom_objects={'custom_loss': custom_loss})
+modely2 = tf.keras.models.load_model('modely2v1.keras',custom_objects={'custom_loss': custom_loss})
+modeltime = tf.keras.models.load_model('modeltimev1.keras',custom_objects={'custom_loss': custom_loss})
+
+for i in range(len(trajectories)-232-1):
+    indx=232+i
+    positions = trajectories[indx]['positions']
+    times1 = trajectories[indx]['times']
+    samx = positions[:, 0]
+    samy = positions[:, 1]
+    # start_point = np.array([0, 0])
+    # end_point = np.array([10, 10])
+
+    start_point =  positions[0]
+    end_point = positions[-1]
+
+
+    # y1=modely2(np.array([1]), training=False)
+    # print(y1.numpy())
+    st=time.time()
+
+    # Glendlen=modely2(np.array([[1.0, 1.0]]), training=False).numpy().tolist()[0][0]
+    # Glendlen=modely2(np.array([0]), training=False).numpy().tolist()[0][0]
+    ang11=[]
+    
+    tempgen=[]
+    timetgen=[]
+    for _ in range(1):
+        generated_trajectory,len1,time0 = generate_trajectory(modely1,[modely2,modeltime], start_point, end_point,len(positions))
+        time1=time0+times1[0]
+        tempgen.append(generated_trajectory)
+        timetgen.append(time1)
+    print(time.time()-st)
+    # 可视化生成的轨迹
+    myplotcompare(positions,times1,tempgen,timetgen)
+a=1
+a=1

@@ -1,0 +1,40 @@
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Generated outputs and private working datasets
+outputs/
+output/
+private_data/
+local_data/
+data/
+checkpoints/
+*.log
+*.faiss
+*.index
+*.pkl
+*.pickle
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+~$*

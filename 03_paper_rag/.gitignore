@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+index_dir/
+single_pdf_index/
+examples/pdfs/
+*.pdf
+*.faiss
+*.npy
+processed_files.txt
+

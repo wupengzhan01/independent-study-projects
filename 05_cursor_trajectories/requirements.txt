@@ -1,0 +1,5 @@
+# Tested on Python 3.10 with TensorFlow 2.17.0.
+numpy>=1.23.5,<2
+matplotlib>=3.5,<4
+scikit-learn>=1.1,<2
+tensorflow>=2.17,<2.18

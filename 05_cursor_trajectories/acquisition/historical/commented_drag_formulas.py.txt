@@ -1,0 +1,100 @@
+# Drag features measured from the initial press or between successive events.
+    
+
+
+
+
+
+
+# def on_click(x, y, button, pressed):
+#     global last_click_time, last_click_position, double_click_detected, dragging, drag_start_time, drag_start_position, current_mouse_position,release_time
+
+#     current_time = time.time()
+    
+#     if pressed:
+#         last_click_position = (x, y)
+#         last_click_time = current_time
+#         drag_start_time = current_time
+#         drag_start_position = (x, y)
+#         dragging = True
+#         current_mouse_position = (x, y)
+#         mouse_positions.clear()
+#         if release_time and (current_time - release_time) < 0.5:
+#             with open(mouse_double_click_file, 'a') as f:
+#                 f.write(f"Double click at ({last_click_position[0]}, {last_click_position[1]}) and ({x}, {y}), Interval: {current_time - release_time:.4f}s\n")
+               
+#     else:
+#         # 记录释放时间
+#         release_time = current_time
+        
+#         if distance((x, y), last_click_position) > 10:
+#             # 认为是拖拽，不记录单击
+#             dragging = True
+#             with open(mouse_drag_file, 'a') as f:
+#                 f.write(f"Drag start at ({drag_start_position[0]}, {drag_start_position[1]})\n")
+#                 for pos in mouse_positions:
+#                     interval = pos[0] - drag_start_time
+#                     distance_moved = ((pos[1] - drag_start_position[0]) ** 2 + (pos[2] - drag_start_position[1]) ** 2) ** 0.5
+#                     speed = distance_moved / interval if interval > 0 else 0
+#                     acceleration = speed / interval if interval > 0 else 0
+#                     f.write(f"Position: ({pos[1]}, {pos[2]}), Speed: {speed:.4f}, Acceleration: {acceleration:.4f}\n")
+#                 f.write(f"Drag end at ({x}, {y}), Duration: {current_time - drag_start_time:.4f}s\n\n")
+#             mouse_positions.clear()
+#         else:
+#             # 检查双击
+#             # if last_click_time and (current_time - last_click_time) < 0.5:
+#             #     with open(mouse_double_click_file, 'a') as f:
+#             #         f.write(f"Double click at ({last_click_position[0]}, {last_click_position[1]}) and ({x}, {y}), Interval: {current_time - last_click_time:.4f}s\n")
+#             #     double_click_detected = False
+#             # else:
+#             with open(mouse_click_file, 'a') as f:
+#                 f.write(f"Click at ({last_click_position[0]}, {last_click_position[1]}) - Release at ({x}, {y}), Interval: {current_time - last_click_time:.4f}s\n")
+#             # double_click_detected = True
+#             last_click_time = current_time
+#             last_click_position = (x, y)
+            
+#             # double_click_detected = (current_time - last_click_time) < 0.5
+
+#     # 记录拖拽的结束
+#     if not pressed and dragging:
+#         dragging = False
+
+# def on_move(x, y):
+#     global current_mouse_position, mouse_positions, dragging
+
+#     if current_mouse_position is None:
+#         current_mouse_position = (x, y)
+    
+#     if dragging:
+#         if current_mouse_position != (x, y):
+#             current_time = time.time()
+#             mouse_positions.append((current_time, x, y))
+#             current_mouse_position = (x, y)
+            
+#             with open(mouse_drag_file, 'a') as f:
+#                 if len(mouse_positions) > 1:
+#                     last_time, last_x, last_y = mouse_positions[-2]
+#                     interval = current_time - last_time
+#                     distance = ((x - last_x) ** 2 + (y - last_y) ** 2) ** 0.5
+#                     speed = distance / interval if interval > 0 else 0
+#                     acceleration = speed / interval if interval > 0 else 0
+#                     f.write(f"Position: ({x}, {y}), Speed: {speed:.4f}, Acceleration: {acceleration:.4f}\n")
+#                 else:
+#                     f.write(f"Position: ({x}, {y})\n")
+#     else:
+#         if current_mouse_position != (x, y):
+#             current_time = time.time()
+#             mouse_positions.append((current_time, x, y))
+#             current_mouse_position = (x, y)
+            
+#             with open(mouse_traj_file, 'a') as f:
+#                 if len(mouse_positions) > 1:
+#                     last_time, last_x, last_y = mouse_positions[-2]
+#                     interval = current_time - last_time
+#                     distance = ((x - last_x) ** 2 + (y - last_y) ** 2) ** 0.5
+#                     speed = distance / interval if interval > 0 else 0
+#                     acceleration = speed / interval if interval > 0 else 0
+#                     f.write(f"Position: ({x}, {y}), Speed: {speed:.4f}, Acceleration: {acceleration:.4f}\n")
+#                 else:
+#                     f.write(f"Position: ({x}, {y})\n")
+

@@ -1,0 +1,136 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import random
+import time
+
+# Map size: (7200, 12800)
+map_size_large = (7200, 12800)
+
+# Visibility: (720, 1280)
+visibility_large = (600, 1000)
+
+plt.figure(figsize=(10, 10))
+visited = np.zeros(map_size_large, dtype=int)
+
+def find_nearby_coordinates(one_positions, one_positions1):
+    nearby_coordinates = set()
+
+    # 提取 one_positions 的外层坐标
+    for pos in one_positions:
+        for i in [-1, 0, 1]:
+            for j in [-1, 0, 1]:
+                if i != 0 or j != 0:
+                    coord = (pos[0] + i, pos[1] + j)
+                    nearby_coordinates.add(coord)
+
+    # 检查外层坐标是否在 one_positions1 中
+    nearby_coordinates.intersection_update(set(one_positions1))
+
+    return list(nearby_coordinates)
+
+
+def cor_cond(inarr, map_size):
+    inarr[inarr[:, 0] < 0, 0] = 0
+    inarr[inarr[:, 0] >= map_size[0], 0] = map_size[0] - 1
+    inarr[inarr[:, 1] < 0, 1] = 0
+    inarr[inarr[:, 1] >= map_size[1], 1] = map_size[1] - 1
+    return inarr
+
+
+def fin_nearby(inarr=visited):
+    one_positions = np.argwhere(inarr == 1)
+    tempa = np.zeros(map_size_large, dtype=int)
+    tempb = np.zeros(map_size_large, dtype=int)
+    tempa[one_positions[:, 0], one_positions[:, 1]] = 1
+
+    for i, j in [(-1, 0), (0, -1), (1, 0), (0, 1)]:
+        b = one_positions.copy()
+        b[:, 0] += i
+        b[:, 1] += j
+        b = cor_cond(b, map_size_large)
+        tempb[b[:, 0], b[:, 1]] = 1
+
+    different_coordinates = np.argwhere(tempa != tempb)
+    return different_coordinates
+
+
+def maxtrixincheck(x, y, visibility):
+    x_start = max(x - visibility[0] // 2, 0)
+    x_end = min(x + visibility[0] // 2, map_size_large[0] - 1)
+    y_start = max(y - visibility[1] // 2, 0)
+    y_end = min(y + visibility[1] // 2, map_size_large[1] - 1)
+    return x_start, x_end, y_start, y_end
+
+
+def fin_next(x, y, now_corr, visibility):
+    tempa = np.zeros(map_size_large, dtype=int)
+    x_start, x_end, y_start, y_end = maxtrixincheck(x, y, visibility)
+    tempa[x_start:x_end, y_start:y_end] = 1
+
+    near1 = find_nearby_coordinates(tempa, now_corr)
+    tempa = np.zeros(map_size_large, dtype=int)
+    tempa[near1[:, 0], near1[:, 1]] = 1
+
+    tempb = np.full(map_size_large, 4, dtype=int)
+    tempb[now_corr[:, 0], now_corr[:, 1]] = 1
+
+    same_coordinates = np.argwhere(tempa == tempb)
+    if len(same_coordinates) != 0:
+        random_row = np.random.choice(same_coordinates.shape[0])
+        res_x, res_y = same_coordinates[random_row][0], same_coordinates[random_row][1]
+        row_x, row_y = res_x - x, res_y - y
+        r1 = np.sqrt(row_x ** 2 + row_y ** 2)
+        row_x, row_y = row_x / r1, row_y / r1
+        len0, len1 = random.randint(visibility[0] // 2, 5 * visibility[0] // 6), random.randint(
+            visibility[1] // 2, 5 * visibility[1] // 6)
+        dx, dy = int(len0 * row_x), int(len1 * row_y)
+    else:
+        dx, dy = 0, 0
+    return dx, dy
+
+
+def random_walk(map_size, visibility, max_steps=40):
+    global visited
+    center_x, center_y = map_size[0] // 2, map_size[1] // 2
+    x, y = center_x, center_y
+    visited[x, y] = 1
+    path = [(x, y)]
+
+    for _ in range(max_steps):
+        now_corr = fin_nearby()
+        dx, dy = fin_next(x, y, now_corr, visibility)
+        if dx == 0 and dy == 0:
+            break
+        x = x + dx
+        y = y + dy
+        visited[x, y] = 1
+        path.append((x, y))
+        # Check if 90% of the map is covered
+        if np.sum(visited) / visited.size >= 0.9:
+            break
+
+    return visited, path
+
+
+def plot_map_and_path(map_size, visited, path):
+    plt.figure(figsize=(20, 10))
+    plt.xlim(0, map_size[1])
+    plt.ylim(0, map_size[0])
+
+    unseen = np.ones(map_size)
+    for position in path:
+        unseen[position] = 0
+    plt.imshow(unseen, cmap='Blues', origin='lower', alpha=0.5)
+
+    plt.imshow(visited, cmap='Reds', origin='lower', alpha=0.5)
+
+    path_x, path_y = zip(*path)
+    plt.plot(path_y, path_x, marker='o', linestyle='-', markersize=1, color='yellow')
+    plt.savefig('finalres.png')
+
+
+# Generate random path
+visited_result, path_result = random_walk(map_size_large, visibility_large)
+
+# Plot the map with the path
+plot_map_and_path(map_size_large, visited_result, path_result)

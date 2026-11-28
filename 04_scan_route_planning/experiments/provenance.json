@@ -1,0 +1,396 @@
+{
+  "records": [
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "XnBk.py",
+      "editor_timestamp": "2024-09-14T20:36:47.989000+08:00",
+      "source_sha256": "454ee6482525ee4812cf1ccef40b58477459f57af75d431647124b14ce0641d1",
+      "source_modified": "2024-09-14T20:36:47.989205+08:00",
+      "file": "observation_state_20240914.py",
+      "methods": [
+        {
+          "function": "get_index",
+          "source_lines": [
+            32,
+            36
+          ]
+        },
+        {
+          "function": "mark_resource",
+          "source_lines": [
+            38,
+            48
+          ]
+        },
+        {
+          "function": "record_time",
+          "source_lines": [
+            50,
+            55
+          ]
+        },
+        {
+          "function": "record_walktime",
+          "source_lines": [
+            58,
+            70
+          ]
+        },
+        {
+          "function": "update_access_matrix_matrix",
+          "source_lines": [
+            72,
+            76
+          ]
+        },
+        {
+          "function": "record_access_matrix_time",
+          "source_lines": [
+            78,
+            86
+          ]
+        },
+        {
+          "function": "record_access_matrix_reset",
+          "source_lines": [
+            87,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "4ehM.py",
+      "editor_timestamp": "2024-09-16T22:17:01.138000+08:00",
+      "source_sha256": "9119386b649decd7fc0e8fae1dd95a8f38a761cece0cf47453e147661c0b19a1",
+      "source_modified": "2024-09-16T22:17:01.137583+08:00",
+      "file": "candidate_selection_20240916.py",
+      "methods": [
+        {
+          "function": "get_coordinates",
+          "source_lines": [
+            49,
+            54
+          ]
+        },
+        {
+          "function": "update_record_matrix",
+          "source_lines": [
+            68,
+            80
+          ]
+        },
+        {
+          "function": "select_coordinate",
+          "source_lines": [
+            166,
+            229
+          ]
+        },
+        {
+          "function": "select_coordinateeasy",
+          "source_lines": [
+            231,
+            258
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "buiC.py",
+      "editor_timestamp": "2024-09-30T16:22:50.794000+08:00",
+      "source_sha256": "05771a69278bc960bab396b6062efc46ebb330049b6c626661e567fdceef3084",
+      "source_modified": "2024-09-30T16:22:50.794389+08:00",
+      "file": "candidate_selection_20240930.py",
+      "methods": [
+        {
+          "function": "generate_offsets",
+          "source_lines": [
+            50,
+            55
+          ]
+        },
+        {
+          "function": "record_access_matrix_time",
+          "source_lines": [
+            124,
+            138
+          ]
+        },
+        {
+          "function": "select_nearby_coordinate",
+          "source_lines": [
+            143,
+            193
+          ]
+        },
+        {
+          "function": "getmered",
+          "source_lines": [
+            252,
+            281
+          ]
+        },
+        {
+          "function": "filter_nearby_indices",
+          "source_lines": [
+            283,
+            293
+          ]
+        },
+        {
+          "function": "select_coordinate",
+          "source_lines": [
+            315,
+            419
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "roadmap_mask_trials_20251107.py",
+      "methods": [
+        {
+          "function": "generate_roadmap",
+          "source_lines": [
+            1479,
+            1543
+          ]
+        },
+        {
+          "function": "roadmapCreatv1",
+          "source_lines": [
+            1546,
+            1559
+          ]
+        },
+        {
+          "function": "roadmapCreatv0",
+          "source_lines": [
+            1566,
+            1606
+          ]
+        },
+        {
+          "function": "roadmapCreat",
+          "source_lines": [
+            1609,
+            1611
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "ring_step_path_trial_20251107.py",
+      "methods": [
+        {
+          "function": "greedy_step_path_v3",
+          "source_lines": [
+            567,
+            639
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "two_stage_route_v3_20251107.py",
+      "methods": [
+        {
+          "function": "plan_local_route",
+          "source_lines": [
+            2483,
+            2561
+          ]
+        },
+        {
+          "function": "plan_global_route_v3",
+          "source_lines": [
+            2563,
+            2635
+          ]
+        },
+        {
+          "function": "refine_spiral_route",
+          "source_lines": [
+            2911,
+            2954
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "sampling_trials_20251107.py",
+      "methods": [
+        {
+          "function": "select_points_by_grid",
+          "source_lines": [
+            1673,
+            1733
+          ]
+        },
+        {
+          "function": "filter_far_enough",
+          "source_lines": [
+            1735,
+            1749
+          ]
+        },
+        {
+          "function": "modify_samplepoint",
+          "source_lines": [
+            1750,
+            1758
+          ]
+        },
+        {
+          "function": "setclouncloxiangxian",
+          "source_lines": [
+            1613,
+            1627
+          ]
+        },
+        {
+          "function": "set_tarnewsub1",
+          "source_lines": [
+            1628,
+            1650
+          ]
+        },
+        {
+          "function": "set_tarnewsub0old1",
+          "source_lines": [
+            1805,
+            1839
+          ]
+        },
+        {
+          "function": "set_tarnewsub0old2",
+          "source_lines": [
+            1759,
+            1802
+          ]
+        },
+        {
+          "function": "set_tarnewsub0",
+          "source_lines": [
+            1840,
+            1852
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "grid_sampler_versions_202511.py",
+      "methods": [
+        {
+          "function": "grid_sample_points",
+          "source_lines": [
+            2638,
+            2678
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "161P.py",
+      "editor_timestamp": "2025-11-10T21:36:08.047000+08:00",
+      "source_sha256": "f843f1816fa26b675899c2f3c7f2617473364a3f8cd4512a57b2a2caabc8e673",
+      "source_modified": "2025-11-10T21:36:08.047039+08:00",
+      "file": "grid_sampler_versions_202511.py",
+      "methods": [
+        {
+          "function": "grid_sample_points",
+          "source_lines": [
+            2648,
+            2695
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "79eC.py",
+      "editor_timestamp": "2025-11-10T22:18:07.303000+08:00",
+      "source_sha256": "0f2220f9f449c25eedac4e4ebcbc3115eec742b59046bca77e38f5371426f517",
+      "source_modified": "2025-11-10T22:18:07.303352+08:00",
+      "file": "greedy_order_versions_20251110.py",
+      "methods": [
+        {
+          "function": "greedy_route",
+          "source_lines": [
+            2807,
+            2856
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "o6EZ.py",
+      "editor_timestamp": "2025-11-10T22:21:20.457000+08:00",
+      "source_sha256": "4a9c9860f95c9b5e16c77c89063809f9ac3723f4c1bffabe786095fd8f177fc4",
+      "source_modified": "2025-11-10T22:21:20.457172+08:00",
+      "file": "greedy_order_versions_20251110.py",
+      "methods": [
+        {
+          "function": "greedy_route",
+          "source_lines": [
+            2808,
+            2866
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "mymap.py",
+      "history_snapshot_id": "GqXJ.py",
+      "editor_timestamp": "2025-11-07T00:17:43.068000+08:00",
+      "source_sha256": "52ec3657d32cf18caab8777389f29f8a18c41a82a4130a9b03800f1c2a9b5da7",
+      "source_modified": "2025-11-07T00:17:43.067509+08:00",
+      "file": "obstacle_direction_trial_20251107.py",
+      "methods": [
+        {
+          "function": "avoid_wall_direction",
+          "source_lines": [
+            2809,
+            2909
+          ]
+        }
+      ]
+    },
+    {
+      "source_filename": "path_planner.py",
+      "source_sha256": "d9ade48a64c14e14ae457876a0796c91f8238296b34cf20097535320674d5b0f",
+      "source_modified": "2025-09-20T01:03:12.297002+08:00",
+      "file": "path_planner_refactor.py"
+    }
+  ]
+}

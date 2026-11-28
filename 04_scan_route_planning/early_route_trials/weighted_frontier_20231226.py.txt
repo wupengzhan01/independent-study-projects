@@ -1,0 +1,384 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import random
+import numpy as np
+import time
+
+
+
+# Map size: (7200, 12800)
+# map_size_large = (7200, 12800)
+
+# # Visibility: (720, 1280)
+# visibility_large = (600, 1000)
+
+
+# Map size: (7200, 12800)
+map_size_large = (720, 1280)
+
+# Visibility: (720, 1280)
+visibility_large = (60, 100)
+
+factorOr=10
+
+RandXmin,RandXmax=visibility_large[0] // 2,4*visibility_large[0] // 6
+RandYmin,RandYmax=visibility_large[1] // 2,4*visibility_large[1] // 6
+
+# RandXmin,RandXmax=4*visibility_large[0] // 6,6*visibility_large[0] // 6
+# RandYmin,RandYmax=4*visibility_large[1] // 6,6*visibility_large[1] // 6
+
+# plt.figure(figsize=(10, 10))
+visited = np.zeros(map_size_large, dtype=int)
+visited_memory = np.zeros(map_size_large, dtype=int)
+
+
+def find_nearby_coordinates(one_positions, one_positions1):
+    nearby_coordinates = []
+
+    # 提取 one_positions 的外层坐标
+    outer_coordinates = set((pos[0] + i, pos[1] + j) for pos in one_positions
+                           for i in [-1, 0, 1] for j in [-1, 0, 1]
+                           if i != 0 or j != 0)
+    print(outer_coordinates)
+    # 检查外层坐标是否在 one_positions1 中
+    for coord in outer_coordinates:
+        if tuple(coord) in one_positions1:
+            nearby_coordinates.append(tuple(coord))
+    ## old 
+    for pos1 in one_positions1:
+        for pos in one_positions:
+            # 检查坐标差值是否为 1
+            if np.abs(pos1[0] - pos[0]) == 1 and np.abs(pos1[1] - pos[1]) == 1:
+                nearby_coordinates.append(tuple(pos1))
+
+    return nearby_coordinates
+
+
+def corCond(inarr):
+
+    inarr[inarr[:, 0] < 0, 0] = 0
+    inarr[inarr[:, 0] > map_size_large[0], 0] = map_size_large[0]
+    inarr[inarr[:, 1] < 0, 1] = 0
+    inarr[inarr[:, 1] > map_size_large[1], 1] = map_size_large[1]
+    return inarr
+
+def fin_nearby(inarr=visited):
+    startt=time.time()
+    # print(time.time()-startt)
+    one_positions = np.argwhere(inarr == 1)
+    tempa=np.zeros(map_size_large, dtype=int)
+    tempb=np.zeros(map_size_large, dtype=int)
+    tempa[one_positions[:, 0],one_positions[:, 1]]=1
+    b = one_positions.copy()
+    b[:, 0] -= 1
+    b=corCond(b)
+    tempb[b[:, 0],b[:, 1]]=1
+    b = one_positions.copy()
+    b[:, 1] -= 1
+    b=corCond(b)
+    tempb[b[:, 0],b[:, 1]]=1
+    b = one_positions.copy()
+    b[:, 0] += 1
+    b=corCond(b)
+    tempb[b[:, 0],b[:, 1]]=1
+    b = one_positions.copy()
+    b[:, 1] += 1
+    b=corCond(b)
+    tempb[b[:, 0],b[:, 1]]=1
+    different_coordinates = np.argwhere(tempa != tempb)
+    # tempc=np.zeros(map_size_large, dtype=int)
+    # tempc[different_coordinates[:, 0],different_coordinates[:, 1]]=1
+    # 使用 Matplotlib 显示数组
+    # plt.clf()
+    # plt.imshow(visited, cmap='binary', origin='upper')
+    # # # plt.imshow(tempc, cmap='binary', origin='upper')
+    # # # plt.imshow(tempc, cmap='viridis', origin='upper')
+     
+    # plt.draw()
+
+    # # # 暂停一段时间，让图像显示出来
+    # plt.pause(0.1)
+    # print(time.time()-startt)
+    ## 图片保存
+    # plt.clf()
+    # plt.imshow(visited, cmap='binary', origin='upper')
+
+    # plt.draw()
+    # plt.savefig(r'.\runpng\+'+str(int(time.time()))+'.png')
+
+    return different_coordinates
+
+
+def maxtrixincheck(x,y,fac=1):
+    x_start = np.clip(x - fac*visibility_large[0] // 2, 0, map_size_large[0] - 1)
+    x_end = np.clip(x + fac*visibility_large[0] // 2, 0, map_size_large[0] - 1)
+    y_start = np.clip(y - fac*visibility_large[1] // 2, 0, map_size_large[1] - 1)
+    y_end = np.clip(y + fac*visibility_large[1] // 2, 0, map_size_large[1] - 1)
+    return x_start,x_end,y_start,y_end
+
+def getgodPor(same_coordinates):
+    prolist=[]
+    for tempi in same_coordinates:
+        tempx,tempy=tempi[0],tempi[1]
+        x_start,x_end,y_start,y_end=maxtrixincheck(tempx,tempy,2)
+        tempar=visited[x_start:x_end,y_start:y_end]
+        tempar=1-tempar
+
+        tex,tey=tempar.shape
+        # tempar1=tempar.sum()/(tex*tey)
+        tempar1=tempar.sum()
+        prolist.append(tempar1)
+    probabilities =prolist.copy()
+    total_prob = sum(probabilities)
+    if total_prob==0:
+        probabilities=[1 /( len(probabilities)) for prob in probabilities]
+    else:
+        probabilities = [prob / total_prob for prob in probabilities]
+    return probabilities
+def fin_Next(x,y,nowcorr):
+    startt=time.time()
+    tempa=np.zeros(map_size_large, dtype=int)
+    x_start,x_end,y_start,y_end=maxtrixincheck(x,y)
+    # tempa[x - visibility_large[0] // 2: x + visibility_large[0] // 2, y - visibility_large[1] // 2: y + visibility_large[1] // 2] = 1
+    tempa[x_start:x_end,y_start:y_end] = 1
+
+    near1=fin_nearby(tempa)
+    tempa=np.zeros(map_size_large, dtype=int)
+    tempa[near1[:, 0],near1[:, 1]]=1
+
+    tempb=np.full(map_size_large, 4, dtype=int)
+
+    tempb[nowcorr[:, 0],nowcorr[:, 1]]=1
+    
+    same_coordinates = np.argwhere(tempa == tempb)
+    if len(same_coordinates)!=0:
+        prolist=getgodPor(same_coordinates)
+        if random.random()<0.7:
+        # if True:
+            max_value = max(prolist)
+            random_row = [i for i, value in enumerate(prolist) if value == max_value]
+            random_row=random_row[0]
+        else:
+            random_row = np.random.choice(same_coordinates.shape[0],p=prolist)  ##概率法
+        # random_row = np.random.choice(same_coordinates.shape[0])            ## 随机
+        
+        # print(same_coordinates.shape[0])
+        resx,resy=same_coordinates[random_row][0],same_coordinates[random_row][1]
+        # if resx!=x and resy!=y:
+        if not xybianjie(x,y):
+            
+            rowx,rowy=resx-x,resy-y
+            r1=np.sqrt(rowx**2+rowy**2)
+            rowx,rowy=rowx/r1,rowy/r1
+            Len0,Len1=random.randint(RandXmin,RandXmax),random.randint(RandYmin,RandYmax)
+            dx,dy=int(Len0*rowx),int(Len1*rowy)
+            # print(time.time()-startt)
+
+
+            tempc=np.zeros(map_size_large, dtype=int)
+            tempc[same_coordinates[:, 0],same_coordinates[:, 1]]=1
+
+            # plt.clf()
+            # plt.imshow(tempc, cmap='binary', origin='upper')
+
+            # plt.scatter( y,x, color='red', s=20) 
+            # # plt.draw()
+            # plt.savefig(r'.\runpng\+'+str(int(time.time()))+'.png')
+            # # 暂停一段时间，让图像显示出来
+            # plt.pause(0.1)
+        else:
+            dx,dy=0,0
+    else:
+        dx,dy=0,0
+    return dx,dy
+
+
+## 寻找距离边界最近的点
+def find_Near_close():
+    near1or=fin_nearby()
+    near1=near1or.copy()
+    orx,ory=map_size_large[0] // 2,map_size_large[1] // 2
+    near1[:, 0] -= orx
+    near1[:, 1] -= ory
+    sqrt_result = np.sqrt(np.sum(near1**2, axis=1))
+    if cishu1>4:
+        serind=np.argwhere(sqrt_result>(max(sqrt_result)+min(sqrt_result)) / 2)
+    # min_index = np.argmax(sqrt_result)
+        min_index=np.random.choice(serind.shape[0])
+    else:
+        min_index = np.argmin(sqrt_result)
+    nearfinal=near1or[min_index,:]
+    Dx,Dy=nearfinal[0]-orx,nearfinal[1]-ory
+    # if cishu1<4:
+    #     if random.random()<0.5:
+    #         Dx,Dy=random.choice([map_size_large[0]-random.randint(0,3)*visibility_large[0],0])-orx,random.choice([nearfinal[1]-random.randint(0,3)*visibility_large[1],0])-ory
+    # numx,numy=Dx/visibility_large[0],Dy/visibility_large[1]
+    return Dx,Dy
+
+def First_Pathupdate(path1,x1,y1,Dx,Dy):
+    respath=path1
+    resx=x1
+    resy=y1
+    WorkFalg=False
+    if abs(Dx)<RandXmax and abs(Dy)<RandYmax:
+        a=1
+    else:
+        WorkFalg=True
+        step_list=[]
+        temp0=(0,0)
+        if abs(temp0[0]-Dx)!=0:
+            facx=(Dx-temp0[0])/abs(temp0[0]-Dx)
+        else:
+            facx=0
+        if abs(temp0[1]-Dy)!=0:
+            facy=(Dy-temp0[1])/abs(temp0[1]-Dy)
+        else:
+            facy=0
+        while (abs(temp0[0]-Dx)>visibility_large[0]//2) or (abs(temp0[1]-Dy)>visibility_large[1]//2):
+            if abs(temp0[0]-Dx)<visibility_large[0]//2:
+                dx1=0
+            else:
+                dx1=random.randint(RandXmin,RandXmax)
+            
+            if abs(temp0[1]-Dy)<visibility_large[1]//2:
+                dy1=0
+            else:
+                dy1=random.randint(RandYmin,RandYmax)
+            temp0=(temp0[0]+facx*dx1,temp0[1]+facy*dy1)
+            resx=int(resx+facx*dx1)
+            resy=int(resy+facy*dy1)
+            resx,resy=checkxy(resx,resy)
+            respath.append((resx,resy))
+            step_list.append(temp0)
+        
+    return respath,resx,resy,WorkFalg
+
+def checkxy(x,y):
+    if x<0:
+        x=0
+    if x>=map_size_large[0]:
+        x=map_size_large[0]-1
+    if y<0:
+        y=0
+    if y>=map_size_large[1]:
+        y=map_size_large[1]-1    
+    return x,y
+def xybianjie(x,y):
+    bianjieF=False
+    if x==0 or x==map_size_large[0]-1:
+        bianjieF=True
+    if y==0 or y==map_size_large[1]-1:
+        bianjieF=True
+    return bianjieF
+
+cishu1=0
+def random_walk(map_size, visibility, max_steps=40):
+    global visited,visited_memory
+    global cishu1
+    center_x, center_y = map_size[0] // 2, map_size[1] // 2
+    x, y = center_x, center_y
+    x_start,x_end,y_start,y_end=maxtrixincheck(x,y)
+    visited[x_start:x_end,y_start:y_end] = 1
+    # visited[x - visibility[0] // 2: x + visibility[0] // 2, y - visibility[1] // 2: y + visibility[1] // 2] = 1
+    path = [(x, y)]
+    # 找到值为 1 的位置
+    res1=[]
+    for te11 in range(6):
+        cishu1=te11
+        x, y = center_x, center_y
+        path = [(x, y)]
+        Dx,Dy=find_Near_close()
+        path,x,y,WorkFalg=First_Pathupdate(path,x,y,Dx,Dy)
+        if WorkFalg:
+            x_start,x_end,y_start,y_end=maxtrixincheck(x,y)
+            visited[x_start:x_end,y_start:y_end] = 1
+        for _ in range(max_steps):
+            nowcorr=fin_nearby()
+            dx,dy=fin_Next(x,y,nowcorr)
+            if dx==0 and dy==0:
+                break
+            x=x+dx
+            y=y+dy
+            x,y=checkxy(x,y)
+            x_start,x_end,y_start,y_end=maxtrixincheck(x,y)
+            visited[x_start:x_end,y_start:y_end] = 1
+
+            path.append((x, y))
+            # Check if 90% of the map is covered
+        res1.append(path)
+        if np.sum(visited) / visited.size >= 0.9:
+            break
+    print(np.sum(visited) / visited.size)        
+    a=1   
+    # return visited, path
+    return visited, res1
+
+
+def plot_map_and_path(map_size, visited, path):
+    plt.figure(figsize=(20, 10))
+    plt.xlim(0, map_size[1])
+    plt.ylim(0, map_size[0])
+
+    # Plot unseen positions in blue
+    unseen = np.ones(map_size)
+    for position in path:
+        unseen[position] = 0
+    plt.imshow(unseen, cmap='Blues', origin='lower', alpha=0.5)
+
+    # Plot visited positions in red
+    plt.imshow(visited, cmap='Reds', origin='lower', alpha=0.5)
+
+    # Plot path in yellow
+    path_x, path_y = zip(*path)
+    plt.plot(path_y, path_x, marker='o', linestyle='-', markersize=1, color='yellow')
+    
+    plt.savefig('finalres.png')
+
+
+def plot_map_and_pathsv2(map_size, visited, paths):
+    plt.figure(figsize=(20, 10))
+    plt.xlim(0, map_size[1])
+    plt.ylim(0, map_size[0])
+
+    # Plot unseen positions in blue
+    unseen = np.ones(map_size)
+    for path in paths:
+        for position in path:
+            unseen[position] = 0
+    plt.imshow(unseen, cmap='Blues', origin='lower', alpha=0.5)
+
+    # Plot visited positions in red
+    plt.imshow(visited, cmap='Reds', origin='lower', alpha=0.5)
+
+    # Plot paths with different colors
+    colors = iter(plt.cm.rainbow(np.linspace(0, 1, len(paths))))
+    for path in paths:
+        path_x, path_y = zip(*path)
+        color = next(colors)
+        plt.plot(path_y, path_x, marker='o', linestyle='-', markersize=1, color=color)
+    plt.show()
+    plt.savefig('finalres.png')
+    a=1
+
+def REcoverOr(visited_result, path_result):
+    newvist= np.zeros((map_size_large[0]*factorOr,map_size_large[1]*factorOr), dtype=int)
+    newpath=[]
+    for tempath in path_result:
+        temp1=[]
+        for tempoint in tempath:
+            x_start,x_end,y_start,y_end=maxtrixincheck(tempoint[0],tempoint[1])
+            newvist[x_start*factorOr:x_end*factorOr,y_start*factorOr:y_end*factorOr] = 1
+            temp1.append((tempoint[0]*factorOr,tempoint[1]*factorOr))
+        newpath.append(temp1)
+    return newvist,newpath
+
+# Generate random path
+visited_result, path_result = random_walk(map_size_large, visibility_large)
+
+# visited_result, path_result=REcoverOr(visited_result, path_result)
+# map_size_large=(map_size_large[0]*factorOr,map_size_large[1]*factorOr)
+
+
+# Plot the map with the path
+# plot_map_and_path(map_size_large, visited_result, path_result)
+plot_map_and_pathsv2(map_size_large, visited_result, path_result)

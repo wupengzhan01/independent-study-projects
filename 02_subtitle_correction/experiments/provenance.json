@@ -1,0 +1,154 @@
+{
+  "experiments": [
+    {
+      "file": "01_full_srt_rewrite.py",
+      "source_filename": "str_update.py",
+      "source_last_modified": "2025-09-12T22:05:09.579690+08:00",
+      "source_sha256": "5069615a99453ed5e8b787f0445089600e03d35fdae36310627511e63a4a3f6d"
+    },
+    {
+      "file": "02_text_only_sequential_mapping.py",
+      "source_filename": "str_updatev2.py",
+      "source_last_modified": "2025-09-12T23:14:34.474015+08:00",
+      "source_sha256": "f900c620ab84065dd0606170f75b4b10c1189a7df07f3adf218828aaa06ab683",
+      "saved_at": "2025-09-12T23:14:34.474000+08:00"
+    },
+    {
+      "file": "03_unfinished_mapping_edit.py.txt",
+      "source_filename": "str_updatev2.py",
+      "source_last_modified": "2025-09-12T23:35:05.935051+08:00",
+      "source_sha256": "dc1a8faebdd7069ddc236430b51394eac494b1a3e2d9a47c697eef38ddedb71c",
+      "saved_at": "2025-09-12T23:35:05.935000+08:00"
+    },
+    {
+      "file": "04_paired_excerpt_calls.py",
+      "source_filename": "str_updatev2.py",
+      "source_last_modified": "2025-09-13T22:20:09.051783+08:00",
+      "source_sha256": "5c78a72631b8ef9a092fbfab2ada93011104ecb5e5937d08760030f81c7aff0c",
+      "saved_at": "2025-09-13T22:20:09.052000+08:00",
+      "functions": [
+        "split_by_punctuation",
+        "align_chunks",
+        "build_prompt",
+        "process_in_chunks"
+      ]
+    },
+    {
+      "file": "05_reference_chunk_size_revision.py",
+      "source_filename": "str_updatev2.py",
+      "source_last_modified": "2025-09-13T22:25:29.853512+08:00",
+      "source_sha256": "ae4ad9223cf39abf8a45a1f12d69fd043c5b27d6c8f88d464135d61e496a21f9",
+      "saved_at": "2025-09-13T22:25:29.854000+08:00",
+      "functions": [
+        "align_chunks"
+      ]
+    },
+    {
+      "file": "06_chunk_cleaning_and_diff.py",
+      "source_filename": "str_updatev2.py",
+      "source_last_modified": "2025-09-13T23:04:37.448693+08:00",
+      "source_sha256": "9bfc11c3e594d486db11f8866e7acf385ec8a5631b63f30e4e5aa8080622d424",
+      "functions": [
+        "split_subtitle_text",
+        "compare_texts",
+        "total_text",
+        "clean_gpt_subtitle_text",
+        "process_in_chunks"
+      ]
+    },
+    {
+      "file": "07_full_context_prompt_constraints.py",
+      "source_filename": "str_updatev3.py",
+      "source_last_modified": "2025-09-14T00:15:08.764276+08:00",
+      "source_sha256": "0598d844f7d315f130bdc37eb07c6337121299afd4aeb6c04e7bf024da29061c"
+    },
+    {
+      "file": "08_direct_http_completion.py",
+      "source_filename": "str_updatevdeepseek.py",
+      "source_last_modified": "2025-09-14T00:15:08.764276+08:00",
+      "source_sha256": "ad5c8730e660786e6b9bb3848899e148d28b6694f9030514f16a053f4d38c24c",
+      "saved_at": "2025-09-14T00:15:08.764000+08:00",
+      "functions": [
+        "call_deepseek_api_for_subtitle_check"
+      ]
+    },
+    {
+      "file": "09_anchor_alignment_and_second_pass.py",
+      "source_filename": "str_updatevdeepseek.py",
+      "source_last_modified": "2025-09-14T23:04:48.647003+08:00",
+      "source_sha256": "482ed6ac35d75c979f0eaadc57955b18e889604336e10cba5844b3d9ea65a40c",
+      "saved_at": "2025-09-14T23:04:48.647000+08:00",
+      "functions": [
+        "align_subtitles",
+        "UpdateSTR"
+      ]
+    },
+    {
+      "file": "10_change_table_replacement.py",
+      "source_filename": "str_updatevdeepseek.py",
+      "source_last_modified": "2025-09-14T23:53:26.452665+08:00",
+      "source_sha256": "fca8155f88e63ae0ccdeb4dfd8f47c4ca7483362bd15a9a29faafc7ce9e8adec",
+      "saved_at": "2025-09-14T23:53:26.453000+08:00",
+      "functions": [
+        "split_text_with_numbers",
+        "extract_text_and_numbers",
+        "parse_change_report_to_list",
+        "apply_changes_to_srt"
+      ]
+    },
+    {
+      "file": "11_local_edit_prompt_refinement.py",
+      "source_filename": "str_updatevdeepseek.py",
+      "source_last_modified": "2025-09-15T11:18:03.848167+08:00",
+      "source_sha256": "1352fba977f624265e58808419fca67790288eb40feb4ca07ad3eae4929a3d34",
+      "functions": [
+        "simple_subtitle_correction"
+      ]
+    },
+    {
+      "file": "12_numeric_precision_filter.py",
+      "source_filename": "str_updatevdeepseekv2.py",
+      "source_last_modified": "2025-09-17T19:37:10.061581+08:00",
+      "source_sha256": "f652bae986d5c0230002a6af0a38fe5974a54bae68fdae415587f7f9d0fd819f",
+      "functions": [
+        "parse_change_report_to_list",
+        "simple_subtitle_correction"
+      ]
+    },
+    {
+      "file": "13_batch_and_local_diff.py",
+      "source_filename": "str_updatevdeepseekv3.py",
+      "source_last_modified": "2025-09-18T11:28:47.958222+08:00",
+      "source_sha256": "39a9b23284e0208585b73c24c91cd854c00438bc0fa84be08b75671bd22588a6",
+      "saved_at": "2025-09-18T11:28:47.958000+08:00",
+      "functions": [
+        "clean_text",
+        "generate_change_table",
+        "write_diff_report",
+        "compare_and_report",
+        "batch_optimize"
+      ]
+    },
+    {
+      "file": "14_global_punctuation_removal.py",
+      "source_filename": "str_updatevdeepseekv3.py",
+      "source_last_modified": "2025-09-18T12:15:16.560613+08:00",
+      "source_sha256": "db9cc2dc1685ffa3f2c6754ada8d5ca7a3f5a8f733ef2f57992bd148a758ebeb",
+      "saved_at": "2025-09-18T12:15:16.561000+08:00",
+      "functions": [
+        "remove_sentence_punct_and_space",
+        "apply_changes_to_srt"
+      ]
+    },
+    {
+      "file": "15_model_diff_report_and_batch.py",
+      "source_filename": "str_updatevdeepseekv3.py",
+      "source_last_modified": "2025-09-18T12:40:44.321182+08:00",
+      "source_sha256": "fab490f1857b8d427c4334da81ac5257a5c9c0ab832feb9f800351d6518ef787",
+      "functions": [
+        "generate_text_diff_report",
+        "batch_optimize"
+      ]
+    }
+  ]
+}

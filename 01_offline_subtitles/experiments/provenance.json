@@ -1,0 +1,126 @@
+{
+  "experiments": [
+    {
+      "file": "01_first_local_transcription.py",
+      "source_filename": "test_str.py",
+      "source_last_modified": "2025-09-12T21:26:47.268267+08:00",
+      "source_sha256": "a38f3b561241825e75258037c5a31053ac0877a8541fb4bd14c21654d18d45f3",
+      "saved_at": "2025-09-12T21:26:47.268000+08:00"
+    },
+    {
+      "file": "02_word_timestamp_experiment.py",
+      "source_filename": "test_str.py",
+      "source_last_modified": "2025-09-18T10:32:34.404550+08:00",
+      "source_sha256": "27e54ab574dac09ffc2691fd2b1f38aaf3e0c1449e5e4c6e31e59bdcbaf3ec97",
+      "saved_at": "2025-09-18T10:32:34.405000+08:00"
+    },
+    {
+      "file": "03_recursive_batch_transcription.py",
+      "source_filename": "whisperdemo.py",
+      "source_last_modified": "2025-09-24T10:43:29.104926+08:00",
+      "source_sha256": "e27f44dbd41de153686f813b72bfe5406d5119fdb49f66576a916f5e7036b27e"
+    },
+    {
+      "file": "04_reference_candidate_matching.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-25T16:33:07.881181+08:00",
+      "source_sha256": "fc2b1a6d39c5675fb40d178644fa72c888365c6c8b6a3cdbf4d4d15f95517aaa",
+      "saved_at": "2025-09-25T16:33:07.881000+08:00"
+    },
+    {
+      "file": "05_decimal_protection.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T16:21:02.093510+08:00",
+      "source_sha256": "5a396c1a3f7e336ad68cb7eeaf479bf94a6282423592894fd7e98956992b9e19",
+      "saved_at": "2025-09-26T16:21:02.094000+08:00",
+      "functions": [
+        "clean_text",
+        "best_match_idx",
+        "split_sentences_by_template",
+        "process_text"
+      ]
+    },
+    {
+      "file": "06_substring_similarity.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T16:33:51.253408+08:00",
+      "source_sha256": "38a70a3eb5bf077b94518dc6e44e9cd85beed03806c7bae09ddee15c2248322b",
+      "saved_at": "2025-09-26T16:33:51.253000+08:00",
+      "functions": [
+        "is_contained_or_similar",
+        "best_match_idx"
+      ]
+    },
+    {
+      "file": "07_sliding_window_template_match.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T17:09:31.083110+08:00",
+      "source_sha256": "8feeb724c00ff999ecacd2d20ce819676fc7be7cfda7e9d1be0b56d36f208dbb",
+      "saved_at": "2025-09-26T17:09:31.083000+08:00",
+      "functions": [
+        "is_contained_or_similar",
+        "match_text_with_template",
+        "split_sentences_by_template"
+      ]
+    },
+    {
+      "file": "08_template_end_indices.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T19:24:57.241202+08:00",
+      "source_sha256": "9ec3fb89493aa23459f6f7bd019b365f09c7ffaa263529986382b323014cd1ca",
+      "saved_at": "2025-09-26T19:24:57.241000+08:00",
+      "functions": [
+        "split_text_end_indices_pure",
+        "match_text_with_template",
+        "split_text_by_match_using_end_indices",
+        "split_sentences_by_template"
+      ]
+    },
+    {
+      "file": "09_end_index_boundary_revision.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T19:46:11.210784+08:00",
+      "source_sha256": "0006554664ad47f2a45f69a37e5bea76beaaa11133e0c74211bb9d2d43f728bb",
+      "saved_at": "2025-09-26T19:46:11.211000+08:00",
+      "functions": [
+        "split_text_by_match_using_end_indices"
+      ]
+    },
+    {
+      "file": "10_space_and_number_split_trial.py",
+      "source_filename": "whisperdemov2.py",
+      "source_last_modified": "2025-09-26T20:25:36.609641+08:00",
+      "source_sha256": "df8d3ecd7abce3041e620c7d6d6b61b41f1e42c98688aa1a67f07c90abba9c76",
+      "functions": [
+        "split_text_preserve_numbers",
+        "split_text_preserve_numbersv2",
+        "transcribe_mp3"
+      ]
+    },
+    {
+      "file": "11_cloud_audio_chunk_trial.py",
+      "source_filename": "testaistr.py",
+      "source_last_modified": "2025-09-12T23:57:57.931207+08:00",
+      "source_sha256": "58c97f2070708d3983c53eaaae41bc68134aeda2b7d39ab17419500f5a8e49f0",
+      "saved_at": "2025-09-12T23:57:57.931000+08:00"
+    },
+    {
+      "file": "12_docx_dialogue_intake.py",
+      "source_filename": "doctset.py",
+      "source_last_modified": "2025-09-23T15:47:31.884513+08:00",
+      "source_sha256": "b1839394fa4bce523dc0f2bea13d2c726bf59fb9d90a9f06949756f9bb2501c2"
+    },
+    {
+      "file": "13_mapped_dialogue_audio_pipeline.py",
+      "source_filename": "testpodcasall.py",
+      "source_last_modified": "2025-10-08T13:30:39.490256+08:00",
+      "source_sha256": "fa4c5cf8c50492cfefd43cb9ee0d00a189203c5346953e12adf7141c4e3f1c67"
+    },
+    {
+      "file": "14_structured_text_prompt_inputs.py",
+      "source_filename": "test11.py",
+      "source_last_modified": "2025-09-23T19:43:12.648591+08:00",
+      "source_sha256": "0bf0346feea8a1d00527f43cce672824ef7b9ad59ea4ccd5c76d5e3638d707ef"
+    }
+  ]
+}

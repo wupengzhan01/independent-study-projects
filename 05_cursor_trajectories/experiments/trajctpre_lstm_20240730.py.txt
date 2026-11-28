@@ -1,0 +1,110 @@
+# Incomplete LSTM trial with padded position, speed and acceleration sequences.
+
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Dense, Masking
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+# 读取数据
+def read_mouse_data(file_path):
+    lineallpos, lineallspeed, lineallacc = [], [], []
+    with open(file_path, 'r') as f:
+        for line in f:
+            if "start " in line:
+                linpostemp, linespeedtemp, lineacctemp = [], [], []
+                parts = line.split('(')
+                x, y = int(parts[1].split(',')[0]), int(parts[1].split(',')[1].strip(')\n'))
+                linpostemp.append([x, y])
+            if "Speed" in line:
+                parts = line.split(',')
+                x, y = int(parts[0].split('(')[1]), int(parts[1].split(')')[0])
+                speed = float(parts[3].split(': ')[1])
+                acceleration = float(parts[4].split(': ')[1].strip('\n'))
+                linespeedtemp.append(speed)
+                lineacctemp.append(acceleration)
+                linpostemp.append([x, y])
+            if "end" in line:
+                lineallpos.append(linpostemp)
+                lineallspeed.append(linespeedtemp)
+                lineallacc.append(lineacctemp)
+    return lineallpos, lineallspeed, lineallacc
+
+# 假设数据文件路径
+file_path = 'mousetraj.txt'
+lineallpos, lineallspeed, lineallacc = read_mouse_data(file_path)
+
+# 数据标准化
+scaler_pos = StandardScaler()
+scaler_speed = StandardScaler()
+scaler_acc = StandardScaler()
+
+# 展开列表以适应标准化
+positions = np.vstack(lineallpos)
+speeds = np.hstack(lineallspeed)
+accelerations = np.hstack(lineallacc)
+
+positions_scaled = scaler_pos.fit_transform(positions)
+speeds_scaled = scaler_speed.fit_transform(speeds.reshape(-1, 1)).flatten()
+accelerations_scaled = scaler_acc.fit_transform(accelerations.reshape(-1, 1)).flatten()
+
+# 重塑为原始结构
+positions_scaled = [positions_scaled[i:i+len(lineallpos[i])] for i in range(len(lineallpos))]
+speeds_scaled = [speeds_scaled[i:i+len(lineallspeed[i])] for i in range(len(lineallspeed))]
+accelerations_scaled = [accelerations_scaled[i:i+len(lineallacc[i])] for i in range(len(lineallacc))]
+
+# 将位置数据移除起点和终点以匹配速度和加速度的长度
+positions_scaled_trimmed = [pos[1:-1] for pos in positions_scaled]
+
+# 将所有特征合并
+sequences = [np.hstack((positions_scaled_trimmed[i], 
+                        np.array(speeds_scaled[i]).reshape(-1, 1), 
+                        np.array(accelerations_scaled[i]).reshape(-1, 1))) 
+             for i in range(len(positions_scaled_trimmed))]
+
+# 填充序列到相同长度
+max_seq_length = max(len(seq) for seq in sequences)
+sequences_padded = pad_sequences(sequences, maxlen=max_seq_length, dtype='float32', padding='post')
+
+# 分割特征和标签
+X = sequences_padded[:, :-1, :]
+y = sequences_padded[:, 1:, :]
+
+# 分割训练集和测试集
+train_size = int(len(X) * 0.8)
+X_train, X_test = X[:train_size], X[train_size:]
+y_train, y_test = y[:train_size], y[train_size:]
+
+# 构建LSTM模型
+model = Sequential()
+model.add(Masking(mask_value=0.0, input_shape=(X_train.shape[1], X_train.shape[2])))
+model.add(LSTM(50, return_sequences=True))
+model.add(Dense(X_train.shape[2]))  # 输出层，预测每个时间步的特征
+
+model.compile(optimizer='adam', loss='mse')
+model.fit(X_train, y_train, epochs=50, batch_size=64, validation_split=0.2)
+
+# 输入起点和终点，生成轨迹
+def generate_trajectory(model, start_point, end_point, seq_length):
+    trajectory = [start_point]
+    for _ in range(seq_length - 2):
+        input_seq = np.array([trajectory[-seq_length+1:]])
+        next_point = model.predict(input_seq)[0][-1]
+        trajectory.append(next_point)
+    trajectory.append(end_point)
+    return np.array(trajectory)
+
+# 示例起点和终点
+start_point = scaler_pos.transform([lineallpos[0][0]])[0]
+end_point = scaler_pos.transform([lineallpos[0][-1]])[0]
+
+# 假设我们生成的轨迹长度为 100
+seq_length = 100
+
+# 生成轨迹
+generated_trajectory = generate_trajectory(model, start_point, end_point, seq_length)
+
+# 将生成的轨迹反向缩放到原始尺度
+generated_trajectory_original_scale = scaler_pos.inverse_transform(generated_trajectory)
+

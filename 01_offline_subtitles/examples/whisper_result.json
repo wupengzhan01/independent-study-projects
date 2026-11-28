@@ -1,0 +1,49 @@
+{
+  "segments": [
+    {
+      "text": "这里温度增加2.7摄氏度。",
+      "words": [
+        {
+          "word": "这里",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": "温度",
+          "start": 0.3,
+          "end": 0.65
+        },
+        {
+          "word": "增加",
+          "start": 0.65,
+          "end": 0.9
+        },
+        {
+          "word": "2.7",
+          "start": 0.9,
+          "end": 1.2
+        },
+        {
+          "word": "摄氏度",
+          "start": 1.2,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "text": "tipping point",
+      "words": [
+        {
+          "word": "tipping",
+          "start": 2.0,
+          "end": 2.4
+        },
+        {
+          "word": "point",
+          "start": 2.4,
+          "end": 2.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Comparison with and without retrieved text (main block)
+# Source: rag_pdf_demo.py, editor snapshot mUQu.py.
+# Saved: 2025-09-06T02:23:33.332000+00:00.
+
+# Reading-only excerpt: depends on query, index, chunks, client, retrieve and generate_answer.
+# 情况 A：使用 top_chunks（RAG）
+top_chunks = retrieve(query, index, chunks)
+rag_answer = generate_answer(query, top_chunks)
+print("✅ RAG 模式（使用 top_chunks）回答：")
+print(rag_answer)
+print("\n" + "="*50 + "\n")
+
+# -----------------------
+# 情况 B：不使用 top_chunks，直接问 GPT
+direct_answer = client.chat.completions.create(
+    model="gpt-3.5-turbo",
+    messages=[
+        {"role": "system", "content": "你是一个专业的知识助手。"},
+        {"role": "user", "content": query}
+    ],
+    max_tokens=500
+).choices[0].message.content
+
+print("✅ 直接问 GPT（未使用 top_chunks）回答：")
+print(direct_answer)
+
